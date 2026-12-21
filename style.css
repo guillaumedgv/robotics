@@ -1,18 +1,18 @@
 /* ============================
     GLOBAL STYLE
 ============================ */
-body { 
-  font-family: Arial, sans-serif; /* style de texte globale */  
-  background-color: #f4f4f4; /* couelur du fond */  
-  margin: 0; /* pas d'espace */  
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f4f4;
+  margin: 0;
   padding: 0;
   line-height: 1.6;
-  display: flex; 
-  flex-direction: column; /* stack les differents nav, main, footer verticalement */  
+  display: flex;
+  flex-direction: column;
 }
 
 html, body {
-  height: 100%;
+  min-height: 100%;
   margin: 0;
   padding: 0;
 }
@@ -26,16 +26,16 @@ main {
   box-shadow: 0 0 10px rgba(0,0,0,0.1);
 }
 
-h1, h2 {/* centre les h1 et h2  */  
+h1, h2 {
   text-align: center;
   color: #292929;
 }
 
-p, li, span, strong, em, ins, del, mark { /* couelurs des textes */  
+p, li, span, strong, em, ins, del, mark {
   color: #555;
 }
 
-pre {   /* style de texte pour <pre> --> utile pour showcase le code */  
+pre {
   background: #222;
   color: #eee;
   padding: 15px;
@@ -44,7 +44,7 @@ pre {   /* style de texte pour <pre> --> utile pour showcase le code */
   position: relative;
 }
 
-.copy-btn { /* le bouton copy des en tete de code */  
+.copy-btn {
   position: absolute;
   top: 10px;
   right: 10px;
@@ -56,7 +56,7 @@ pre {   /* style de texte pour <pre> --> utile pour showcase le code */
   cursor: pointer;
 }
 
-.copy-btn:hover { /* style quand on passe la souris dessus */  
+.copy-btn:hover {
   background: #777;
 }
 
@@ -68,28 +68,28 @@ img, video {
   box-shadow: 0 0 10px rgba(0,0,0,0.1);
 }
 
-.highlight { /* creation class highlight */  
-  background-color: #e8e8e8;   /* light gray background */
-  padding: 15px;               /* inner spacing */
-  border-left: 4px solid #292929; /* accent border */
+.highlight {
+  background-color: #e8e8e8;
+  padding: 15px;
+  border-left: 4px solid #292929;
   border-radius: 5px;
   margin-bottom: 20px;
-  font-size: 1em;              /* keep font readable */
+  font-size: 1em;
   line-height: 1.6;
 }
 
 .legend {
-  font-size: 0.9em;              /* slightly smaller text */
-  color: #555;                   /* soft gray caption color */
-  font-style: italic;            /* classic caption style */
-  text-align: center;            /* centered text under image */
-  margin-top: 10px;              /* space above */
-  margin-bottom: 20px;           /* spacing below */
+  font-size: 0.9em;
+  color: #555;
+  font-style: italic;
+  text-align: center;
+  margin-top: 10px;
+  margin-bottom: 20px;
   line-height: 1.4;
 }
 
 /* ============================
-   🧭 NAVIGATION
+   NAVIGATION
 ============================ */
 nav {
   background-color: #333;
@@ -97,7 +97,7 @@ nav {
   box-shadow: 0 2px 5px rgba(0,0,0,0.2);
 }
 
-nav ul { /* menu de navigation */  
+nav ul {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -106,11 +106,11 @@ nav ul { /* menu de navigation */
   align-items: center;
 }
 
-nav ul li { /* it makes each <li> a positioning parent for dropdowns --> liste qui déroule */  
+nav ul li {
   position: relative;
 }
 
-nav ul li a { /* les menu de la nav */  
+nav ul li a {
   color: white;
   text-decoration: none;
   padding: 10px 15px;
@@ -123,13 +123,13 @@ nav ul li:hover {
 }
 
 nav ul li a.active,
-nav ul li a.active-parent { /* que la page actuel soir mise en blanc dans la nav */  
+nav ul li a.active-parent {
   background-color: white;
   color: black;
   font-weight: bold;
 }
 
-nav ul li ul { /* style menu deroulante */  
+nav ul li ul {
   display: none;
   position: absolute;
   top: 100%;
@@ -146,7 +146,7 @@ nav ul li:hover ul {
   display: block;
 }
 
-nav ul li ul li a { /* liste menu deroulant */  
+nav ul li ul li a {
   padding: 10px;
   color: white;
 }
@@ -156,7 +156,7 @@ nav ul li ul li a:hover {
 }
 
 nav ul li.night-mode-btn {
-  margin-left: auto;  /* pushes the button to the far right */
+  margin-left: auto;
 }
 
 nav ul li.night-mode-btn button {
@@ -182,7 +182,6 @@ footer {
   color: white;
   margin-top: 40px;
   font-size: 0.9em;
-  
 }
 
 /* ============================
@@ -194,28 +193,30 @@ footer {
   max-width: 1200px;
   margin: 40px auto;
   gap: 20px;
-  /* Reserve space for fixed sidebar */
+
+  /* Space reserved for the fixed sidebar */
   padding-left: 270px;
+  box-sizing: border-box;
 }
 
-
 .sidebar {
- width: 250px;
+  width: 250px;
   background: white;
   padding: 10px;
   border-radius: 10px;
   box-shadow: 0 0 10px rgba(0,0,0,0.1);
 
   flex-shrink: 0;
+  box-sizing: border-box;
 
-  /* Fixed positioning */
+  /* Fixed and vertically centred */
   position: fixed;
-  top: 80px; /* Adjust according to navbar height */
+  top: 50%;
+  transform: translateY(-50%);
 
-  /* Dynamic height */
+  /* Dynamic height with maximum limit */
   height: auto;
   max-height: calc(85vh - 20px);
-  box-sizing: border-box;
 
   /* Independent scrolling */
   overflow-y: auto;
@@ -257,6 +258,7 @@ footer {
 /* Content next to sidebar */
 .content {
   flex-grow: 1;
+  min-width: 0;
   background: white;
   padding: 30px;
   border-radius: 10px;
@@ -266,45 +268,50 @@ footer {
 /* ============================
     RESPONSIVE
 ============================ */
-@media (max-width: 900px) { /* quand on est sur tel ou page reduite */
+@media (max-width: 900px) {
   .container {
     flex-direction: column;
+    padding-left: 0;
   }
+
   .sidebar {
     width: 100%;
     position: relative;
     top: auto;
+    left: auto;
+    transform: none;
+    max-height: none;
+    height: auto;
     margin-bottom: 20px;
   }
+
   .content {
     width: 100%;
   }
 }
 
 /* ============================
-   🌙 NIGHT MODE
+   NIGHT MODE
 ============================ */
 body.night {
   background-color: #121212;
-  color: #c0c0c0; /* main text color */
+  color: #c0c0c0;
 }
 
 body.night main,
 body.night .content,
 body.night .sidebar {
-  background-color: #1a1a1a; /* unified dark background */
+  background-color: #1a1a1a;
   color: #c0c0c0;
   box-shadow: 0 8px 25px rgba(0,0,0,0.5);
 }
 
 body.night .intro,
 body.night .highlight {
-  background-color: #111;  /* emphasize */
+  background-color: #111;
   border-left-color: #c0c0c0;
   color: #c0c0c0;
 }
-
-
 
 body.night footer {
   background-color: #222;
@@ -319,11 +326,10 @@ body.night a:hover {
   color: #c0c0c0;
 }
 
-/* --- Night mode for highlight --- */
 body.night .highlight {
-  background-color: #111;      /* darker background for night */
-  border-left-color: #c0c0c0; /* accent in night mode */
-  color: #c0c0c0;              /* text color */
+  background-color: #111;
+  border-left-color: #c0c0c0;
+  color: #c0c0c0;
   font-size: 1em;
   line-height: 1.6;
 }
@@ -332,12 +338,11 @@ body.night .legend {
   color: #c0c0c0;
 }
 
-
-body.night h1, 
-body.night h2, 
-body.night h3, 
-body.night h4, 
-body.night h5, 
+body.night h1,
+body.night h2,
+body.night h3,
+body.night h4,
+body.night h5,
 body.night h6,
 body.night p,
 body.night li,
