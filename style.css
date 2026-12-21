@@ -204,7 +204,7 @@ footer {
   flex-shrink: 0;
   position: sticky;
   top: 10px;
-  height: calc(100vh - 20px);
+  height: calc(75vh - 20px);
   overflow-y: auto;
   align-self: flex-start;
 }
