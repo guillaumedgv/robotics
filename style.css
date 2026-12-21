@@ -188,25 +188,40 @@ footer {
 /* ============================
     SIDEBAR
 ============================ */
+
 .container {
   display: flex;
   max-width: 1200px;
   margin: 40px auto;
   gap: 20px;
+  /* Reserve space for fixed sidebar */
+  padding-left: 270px;
 }
 
+
 .sidebar {
-  width: 250px;
+ width: 250px;
   background: white;
   padding: 10px;
   border-radius: 10px;
   box-shadow: 0 0 10px rgba(0,0,0,0.1);
+
   flex-shrink: 0;
-  position: sticky;
-  top: 10px;
-  height: calc(85vh - 20px);
+
+  /* Fixed positioning */
+  position: fixed;
+  top: 80px; /* Adjust according to navbar height */
+
+  /* Dynamic height */
+  height: auto;
+  max-height: calc(85vh - 20px);
+  box-sizing: border-box;
+
+  /* Independent scrolling */
   overflow-y: auto;
-  align-self: flex-start;
+  overscroll-behavior: contain;
+
+  z-index: 100;
 }
 
 .sidebar h3 {
