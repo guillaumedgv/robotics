@@ -188,6 +188,7 @@ footer {
 /* ============================
     SIDEBAR
 ============================ */
+
 .container {
   display: flex;
   max-width: 1200px;
@@ -203,17 +204,16 @@ footer {
   box-shadow: 0 0 10px rgba(0,0,0,0.1);
 
   flex-shrink: 0;
-  box-sizing: border-box;
-
-  /* Vertically centred in viewport */
-  position: sticky;
-  top: 50%;
-  transform: translateY(-50%);
   align-self: flex-start;
 
-  /* Dynamic height */
-  height: auto;
+  /* Preserve original page position */
+  position: sticky;
+  top: 10px;
+
+  /* Flexible height */
+  height: fit-content;
   max-height: calc(85vh - 20px);
+  box-sizing: border-box;
 
   /* Independent scrolling */
   overflow-y: auto;
@@ -248,31 +248,6 @@ footer {
   background-color: #333;
   color: white;
   font-weight: bold;
-}
-
-/* ============================
-    RESPONSIVE
-============================ */
-@media (max-width: 900px) {
-  .container {
-    flex-direction: column;
-    padding-left: 0;
-  }
-
-  .sidebar {
-    width: 100%;
-    position: relative;
-    top: auto;
-    left: auto;
-    transform: none;
-    max-height: none;
-    height: auto;
-    margin-bottom: 20px;
-  }
-
-  .content {
-    width: 100%;
-  }
 }
 
 /* ============================
