@@ -4,8 +4,8 @@
     <li>
       <a href="#" class="active" >Modélisation Systèmes et Robotique ▼</a>
       <ul>
-        <li><a href="Robotique_theorique.html">Robotique Théorique</a></li>
-        <li><a href="../Modelisation/Automatique_theorique/Automatique_theorique.html">Automatique Théorique</a></li>
+        <li><a href="../Modelisation/Automatique_theorique/Robotique_theorique.html">Robotique Théorique</a></li>
+        <li><a href="Automatique_theorique.html">Automatique Théorique</a></li>
       </ul>
     </li>
     <li>
