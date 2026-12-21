@@ -198,13 +198,15 @@ footer {
 .sidebar {
   width: 250px;
   background: white;
-  padding: 20px;
+  padding: 10px;
   border-radius: 10px;
   box-shadow: 0 0 10px rgba(0,0,0,0.1);
   flex-shrink: 0;
   position: sticky;
-  top: 20px;
-  height: fit-content; /* s'adapte au contenue */
+  top: 10px;
+  height: calc(100vh - 20px);
+  overflow-y: auto;
+  align-self: flex-start;
 }
 
 .sidebar h3 {
